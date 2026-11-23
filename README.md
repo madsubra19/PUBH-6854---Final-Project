@@ -22,7 +22,7 @@ bash ./Miniconda3-latest-Linux-x86_64.sh
 curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh
 bash ./Miniconda3-latest-MacOSX-x86_64.sh
 
-# Acticate & initiate conda & AMRFinder dependencies
+# Activate & initiate conda & AMRFinder dependencies
 source ~/miniconda3/bin/activate
 conda create -y -c conda-forge -c bioconda -n amrfinder --strict-channel-priority ncbi-amrfinderplus
 ~/miniconda3/bin/conda init

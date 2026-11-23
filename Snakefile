@@ -22,7 +22,7 @@ rule get_data:
         """
 
 # Creating visualization of identified AMR and related drug resistances
-rule data analysis:
+rule data_analysis:
     input:
         AMRFinder_Data = "Results/{fasta}_Output.tsv"
     output: 
@@ -30,4 +30,4 @@ rule data analysis:
         Bar = "Results/{fasta}_R_Bar.png",
         pdf = "Results/{fasta}_plots.pdf"
     script:
-        "Scripts/RScript_Visualization.R"
+        "scripts/RScript_Visualization.R"
