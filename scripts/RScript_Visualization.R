@@ -41,8 +41,8 @@ AMR_Heat <- ggplot(AMR_Data, aes(X, Y, fill = Z)) +
     axis.text.x = element_text(angle = 75, hjust = 1)) +
   labs(
     title = "Identified AMR Genes and Corresponding Class Drug Resistance",
-    x = "Subclasses of Drugs",
-    y = "Identified Antibiotic Resistance Genes",
+    x = "Identified Antibiotic Resistance Genes",
+    y = "Subclasses of Drugs",
     fill = "Drug Classes"
   )
 AMR_Heat
