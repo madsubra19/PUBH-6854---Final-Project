@@ -48,7 +48,7 @@ AMR_Heat <- ggplot(AMR_Data, aes(X, Y, fill = Z)) +
 AMR_Heat
 
 # Saving through determined by the Snakefile
-ggsave(snakemake@output[["Heat_Map"]], plot = AMR_Heat)
+ggsave(snakemake@output[["Heat_Map"]], plot = AMR_Heat, width = Fig_Width, height = Fig_Height)
 
 # Relocate the Visualization Summary (PDF)
 file.rename("Rplots.pdf", snakemake@output[["pdf"]])
