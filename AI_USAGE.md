@@ -71,12 +71,49 @@ Tool Used:
 
 ### Verification of answers
 
+
+
 ## Madhan AI Usage
-Model used:
-Tool Used:
+**Model used:** Claude(Opus 5.5)
+
 
 ## Prompts  used 
+**Prompt 1:** 
+```
+Help give suggestions to fix graphs produced from this R script. 
+[Pasted RScript_Visualization.R]
 
+The Heatmap graphs produced from this code creates heatmaps where the x-axis looks squished, can you give suggestions on how to fix this? 
 
+```
+**Claude Response:**
+Here are some suggested changes to the code that you can implement
+**Suggested Fix:**
+
+- Wrap the long drug-name labels with
+  `Y <- gsub("/", "/\n", AMR_Data$Subclass, fixed = TRUE)` (and the same for
+  `Class`). Putting a line break after each "/" stacks names like
+  `AZITHROMYCIN/ERYTHROMYCIN/SPIRAMYCIN/TELITHROMYCIN` vertically, so the axis
+  labels take up less width and the plot area gets more room.
+- Set an explicit figure size with
+  `ggsave(..., width = Fig_Width, height = Fig_Height)` where
+  `Fig_Width <- max(7.5, 2.5 + 0.45 * length(X))`. This should keep bars and
+  tiles a consistent size whether a sample has 2 genes or 12.
+- Swap the heatmap's x and y axis label text, since the axis showing gene
+  names was labelled "Subclasses of Drugs" and vice versa.
+- Add `scale_y_continuous(breaks = function(lim) seq(0, ceiling(lim[2]), by = 1))`
+  to the bar chart so the y-axis shows whole-number gene counts instead of
+  0.25/0.50/0.75.
 
 ### Verification of answers
+Out of the four suggestions, I implemented 3 to our current code. I used the
+wrap long drug-name labels with `gsub` since it can be used to replace occurrences of a specified pattern and based on what I saw on the axis labels of the original graphs.
+Then I also set an explicit figure size since this would help create more room for axis labels. 
+The heatmap's x and y axis labels were swapped since the original image had them swapped. I corrected it 
+
+Deleted the old plots in `Results/` and reran
+`snakemake --cores 1`; checked that the heatmap and bar chart PNGs for all
+three samples use the full figure area with readable labels.
+
+
+
