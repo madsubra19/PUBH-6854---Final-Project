@@ -59,4 +59,28 @@ snakemake --cores 1
 **The expected outputs of both AMRFinder & visualized AMR panels can be viewed within the `/Results` folder.** 
 
 ## Contributions
-xyz... 
+Nataly Samayoa-Sosa
+- Install and validate AMRFinderPlus.
+- Identify and document the three bacterial genome sequences.
+- Download and organize NCBI FASTA files.
+- Run AMRFinderPlus analyses.
+- Record software and database versions.
+- Assist with biological interpretation of AMR classes.
+- Contribute to the Introduction and Materials & Methods.
+
+Andrew Crawford
+- Review the primary literature describing each bacterial strain.
+- Document previously reported AMR determinants for comparison with AMRFinderPlus output.
+- Assist with sequence verification and AMRFinderPlus interpretation.
+- Contribute to Results and Discussion.
+- Assist with visualization and data processing.
+  
+Madhan Subramanian
+- Maintain the GitHub repository.
+- Organize README files, citations, folders, and version history.
+- Coordinate Snakemake workflow development.
+- Assist with Python/R data processing and visualization.
+- Document reproducibility and contribute to Methods.
+
+All team members reviewed the final report and figures.
+
