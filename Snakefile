@@ -3,6 +3,7 @@ Data = glob_wildcards("Data/{fasta}.fasta").fasta
 
 rule saved_results:
     input:
+        expand("Results/{fasta}_Output.tsv", fasta = Data)
         expand("Results/{fasta}_R_HeatMap.png", fasta = Data),
         expand("Results/{fasta}_R_Bar.png", fasta = Data),
         expand("Results/{fasta}_plots.pdf", fasta = Data)
