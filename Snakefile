@@ -1,10 +1,8 @@
 # Snakefile for pulling AMR and visualizing data from a bacterial sequence
-
 Data = glob_wildcards("Data/{fasta}.fasta").fasta
 
-rule all:
+rule saved_results:
     input:
-        expand("Results/{fasta}_Output.tsv", fasta = Data),
         expand("Results/{fasta}_R_HeatMap.png", fasta = Data),
         expand("Results/{fasta}_R_Bar.png", fasta = Data),
         expand("Results/{fasta}_plots.pdf", fasta = Data)
@@ -31,3 +29,4 @@ rule data_analysis:
         pdf = "Results/{fasta}_plots.pdf"
     script:
         "scripts/RScript_Visualization.R"
+
