@@ -80,7 +80,9 @@ Madhan Subramanian
 - Organize README files, citations, folders, and version history.
 - Coordinate Snakemake workflow development.
 - Assist with Python/R data processing and visualization.
-- Document reproducibility and contribute to Methods.
+- Document reproducibility 
+- Contribute to Introduction and Methods. 
+
 
 All team members reviewed the final report and figures.
 
