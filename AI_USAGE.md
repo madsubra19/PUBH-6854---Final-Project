@@ -62,15 +62,30 @@ This was validated by changing the output method in the R script and successfull
 This was validated by running two additional data sequences, *Escherichia* and *Staphylococcus*, without explicitly specifying their file names in the Snakefile, as the wildcard accurately identified them and produced a clean workflow with no errors. 
 
 ## Nataly AI Usage
-Model used:
-Tool Used:
+Model used: GPT-6 series
+Tool Used: ChatGPT
 
 ## Prompts  used 
 
+Prompt 1:
 
+Can you help me download and navigate AMRFinderPlus?
 
-### Verification of answers
+**ChatGPT Response**
+ChatGPT recommended installing AMRFinderPlus through Bioconda to maintain reproducibility. However, after identifying that my Mac uses an Apple Silicon processor, ChatGPT suggested an alternative installation method using Homebrew and compiling AMRFinderPlus from its source code. ChatGPT also provided instructions for installing the necessary dependencies, downloading and indexing the AMRFinderPlus database, and testing the software using the example FASTA file provided by NCBI.
 
+**Suggested Fix**
+During installation, I encountered an error while compiling AMRFinderPlus because a required Git submodule had not been initialized. ChatGPT suggested running the following commands to resolve the issue: 
+
+git submodule update --init
+
+make
+
+Following successful installation, ChatGPT suggested verifying the software and database versions and conducting an initial test run to confirm that AMRFinderPlus was functioning correctly.
+
+**My Edits/Response:** I followed the suggested installation instructions and successfully installed AMRFinderPlus version 4.2.7 and database version 2026-08-07.1. I executed the commands independently and verified the installation using the provided test sequence. I then used AMRFinderPlus to analyze the selected bacterial strains and examined the resulting TSV files. ChatGPT also assisted with navigating NCBI sequence records, understanding AMRFinderPlus output variables, troubleshooting command-line errors, and developing initial visualizations in RStudio. I executed and reviewed the generated code and incorporated the resulting files into our project workflow. Through this process, I developed a better understanding of AMRFinderPlus, its dependencies, and the limitations of interpreting genomic AMR determinants as indicators of phenotypic resistance.
+
+**Verification of Answer:** I verified ChatGPT’s installation instructions by cross-referencing them with the official NCBI AMRFinderPlus GitHub Wiki, specifically the instructions for compiling from source and updating the database. I confirmed successful installation using amrfinder --version and amrfinder --database_version, which returned software version 4.2.7 and database version 2026-08-07.1, respectively. I also ran AMRFinderPlus using NCBI’s provided test FASTA file and confirmed that the program successfully generated a TSV output containing AMR-associated determinants. These steps verified that the installation and execution instructions provided by ChatGPT were functional on my macOS system.
 
 
 ## Madhan AI Usage
