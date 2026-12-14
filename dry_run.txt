@@ -1,0 +1,97 @@
+
+SNAKEMAKE
+=========
+  Date: 2026-12-12 22:46:29
+  Workflow ID: d35c52e0-ebbd-4294-82a9-0cfc7f7883a1
+  Platform: Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43
+  Host: Accrawfish26
+  User: crawf
+  Snakemake version: 9.23.1
+  Python version: 3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]
+  Command: /home/crawf/miniforge3/envs/amrfinder/bin/snakemake -n
+  Snakefile: /mnt/c/users/crawf/downloads/appcomphds/PUB-6854---Final-Project/PUBH-6854---Final-Project/Snakefile
+  Base directory: /mnt/c/users/crawf/downloads/appcomphds/PUB-6854---Final-Project/PUBH-6854---Final-Project
+  Run directory: /mnt/c/users/crawf/downloads/appcomphds/PUB-6854---Final-Project/PUBH-6854---Final-Project
+  Working directory: /mnt/c/users/crawf/downloads/appcomphds/PUB-6854---Final-Project/PUBH-6854---Final-Project
+  Config file(s): []
+  Config MD5: 99914b932bd37a50b983c5e7c90ae93b
+
+Building DAG of jobs...
+Job stats:
+job              count
+-------------  -------
+get_data             3
+data_analysis        3
+saved_results        1
+total                7
+
+
+[Sat Dec 12 22:46:30 2026]
+rule get_data:
+    input: Data/Staphylococcus_plsm.fasta
+    output: Results/Staphylococcus_plsm_Output.tsv
+    jobid: 3
+    reason: Missing output files: Results/Staphylococcus_plsm_Output.tsv
+    wildcards: fasta=Staphylococcus_plsm
+    resources: tmpdir=/tmp
+[Sat Dec 12 22:46:30 2026]
+rule get_data:
+    input: Data/Klebsiella_plsm.fasta
+    output: Results/Klebsiella_plsm_Output.tsv
+    jobid: 2
+    reason: Missing output files: Results/Klebsiella_plsm_Output.tsv
+    wildcards: fasta=Klebsiella_plsm
+    resources: tmpdir=/tmp
+[Sat Dec 12 22:46:30 2026]
+rule get_data:
+    input: Data/Escherichia_plsm.fasta
+    output: Results/Escherichia_plsm_Output.tsv
+    jobid: 1
+    reason: Missing output files: Results/Escherichia_plsm_Output.tsv
+    wildcards: fasta=Escherichia_plsm
+    resources: tmpdir=/tmp
+[Sat Dec 12 22:46:30 2026]
+rule data_analysis:
+    input: Results/Klebsiella_plsm_Output.tsv
+    output: Results/Klebsiella_plsm_R_HeatMap.png, Results/Klebsiella_plsm_R_Bar.png, Results/Klebsiella_plsm_plots.pdf
+    jobid: 5
+    reason: Missing output files: Results/Klebsiella_plsm_plots.pdf, Results/Klebsiella_plsm_R_HeatMap.png, Results/Klebsiella_plsm_R_Bar.png; Input files updated by another job: Results/Klebsiella_plsm_Output.tsv
+    wildcards: fasta=Klebsiella_plsm
+    resources: tmpdir=/tmp
+[Sat Dec 12 22:46:30 2026]
+rule data_analysis:
+    input: Results/Staphylococcus_plsm_Output.tsv
+    output: Results/Staphylococcus_plsm_R_HeatMap.png, Results/Staphylococcus_plsm_R_Bar.png, Results/Staphylococcus_plsm_plots.pdf
+    jobid: 6
+    reason: Missing output files: Results/Staphylococcus_plsm_R_Bar.png, Results/Staphylococcus_plsm_R_HeatMap.png, Results/Staphylococcus_plsm_plots.pdf; Input files updated by another job: Results/Staphylococcus_plsm_Output.tsv
+    wildcards: fasta=Staphylococcus_plsm
+    resources: tmpdir=/tmp
+[Sat Dec 12 22:46:30 2026]
+rule data_analysis:
+    input: Results/Escherichia_plsm_Output.tsv
+    output: Results/Escherichia_plsm_R_HeatMap.png, Results/Escherichia_plsm_R_Bar.png, Results/Escherichia_plsm_plots.pdf
+    jobid: 4
+    reason: Missing output files: Results/Escherichia_plsm_plots.pdf, Results/Escherichia_plsm_R_HeatMap.png, Results/Escherichia_plsm_R_Bar.png; Input files updated by another job: Results/Escherichia_plsm_Output.tsv
+    wildcards: fasta=Escherichia_plsm
+    resources: tmpdir=/tmp
+[Sat Dec 12 22:46:30 2026]
+rule saved_results:
+    input: Results/Escherichia_plsm_Output.tsv, Results/Klebsiella_plsm_Output.tsv, Results/Staphylococcus_plsm_Output.tsv, Results/Escherichia_plsm_R_HeatMap.png, Results/Klebsiella_plsm_R_HeatMap.png, Results/Staphylococcus_plsm_R_HeatMap.png, Results/Escherichia_plsm_R_Bar.png, Results/Klebsiella_plsm_R_Bar.png, Results/Staphylococcus_plsm_R_Bar.png, Results/Escherichia_plsm_plots.pdf, Results/Klebsiella_plsm_plots.pdf, Results/Staphylococcus_plsm_plots.pdf
+    jobid: 0
+    reason: Input files updated by another job: Results/Escherichia_plsm_Output.tsv, Results/Staphylococcus_plsm_R_Bar.png, Results/Klebsiella_plsm_R_HeatMap.png, Results/Staphylococcus_plsm_plots.pdf, Results/Escherichia_plsm_R_HeatMap.png, Results/Escherichia_plsm_R_Bar.png, Results/Escherichia_plsm_plots.pdf, Results/Klebsiella_plsm_plots.pdf, Results/Staphylococcus_plsm_R_HeatMap.png, Results/Klebsiella_plsm_R_Bar.png, Results/Staphylococcus_plsm_Output.tsv, Results/Klebsiella_plsm_Output.tsv
+    resources: tmpdir=/tmp
+Job stats:
+job              count
+-------------  -------
+get_data             3
+data_analysis        3
+saved_results        1
+total                7
+
+Reasons:
+    (check individual jobs above for details)
+    input files updated by another job:
+        data_analysis, saved_results
+    output files have to be generated:
+        data_analysis, get_data
+This was a dry-run (flag -n). The order of jobs does not reflect the order of execution.
