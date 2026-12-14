@@ -3,6 +3,7 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
+  - ncbi-amrfinderplus
   - python=3.12
   - pandas=2.3.3
   - snakemake=9.23.1

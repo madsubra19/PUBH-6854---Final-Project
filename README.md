@@ -27,10 +27,6 @@ source ~/miniconda3/bin/activate
 conda create -y -c conda-forge -c bioconda -n amrfinder --strict-channel-priority ncbi-amrfinderplus
 ~/miniconda3/bin/conda init
 
-# To view if AMRfinder has been downloaded correctly
-amrfinder -v # prints current AMRFinder version
-amrfinder -u # updates the AMRFinder database
-
 ```
 
 ## How to run the AMR program
@@ -39,6 +35,10 @@ amrfinder -u # updates the AMRFinder database
 ```shell
 # Create the amrfinder environment
 conda create -n amrfinder -f environment.yml
+
+# To view if AMRfinder has been downloaded correctly
+amrfinder -v # prints current AMRFinder version
+amrfinder -u # updates the AMRFinder database
 
 # Ensure the amrfinder environment is up-to-date & activated
 conda env update -n amrfinder -f environment.yml
